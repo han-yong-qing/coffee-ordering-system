@@ -1,0 +1,23 @@
+{
+  "pages": ["pages/home/index", "pages/menu/index", "pages/orders/index", "pages/profile/index", "pages/product/index"],
+  "window": {
+    "navigationBarTitleText": "青禾咖啡",
+    "navigationBarBackgroundColor": "#f7f7ef",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f7ef"
+  },
+  "tabBar": {
+    "color": "#929b8b",
+    "selectedColor": "#345d4e",
+    "backgroundColor": "#fffef9",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/index", "text": "首页" },
+      { "pagePath": "pages/menu/index", "text": "点餐" },
+      { "pagePath": "pages/orders/index", "text": "订单" },
+      { "pagePath": "pages/profile/index", "text": "我的" }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}

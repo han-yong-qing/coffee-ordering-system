@@ -1,0 +1,12 @@
+{
+  "runtime": "Node VM + wx.request fetch adapter (not WeChat runtime)",
+  "home": true,
+  "search": true,
+  "detail": true,
+  "specBase": "24.00",
+  "specWithExtra": "27.00",
+  "devLogin": true,
+  "me": true,
+  "logout": true,
+  "networkFailure": "handled"
+}

@@ -1,0 +1,19 @@
+{
+  "description": "青禾咖啡点餐配送微信小程序",
+  "miniprogramRoot": "./",
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "coffee-ordering",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "urlCheck": true,
+    "packNpmManually": false
+  },
+  "packOptions": { "ignore": [
+    { "type": "folder", "value": "scripts" },
+    { "type": "file", "value": "package-lock.json" }
+  ] }
+}

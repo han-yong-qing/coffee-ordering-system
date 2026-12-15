@@ -1,0 +1,12 @@
+{
+  "login": true,
+  "routeGuard": true,
+  "categoryCreate": true,
+  "productCreateWithSpecs": true,
+  "imageUpload": true,
+  "publicPriceSync": true,
+  "bannerCreate": true,
+  "logout": true,
+  "mobileOverflow": false,
+  "pageErrors": []
+}

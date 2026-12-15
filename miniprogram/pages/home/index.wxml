@@ -1,0 +1,13 @@
+<view class="page">
+  <view class="brand"><view class="logo">禾</view><view><view class="brand-name">青禾咖啡</view><view class="eyebrow">QINGHE COFFEE</view></view></view>
+  <swiper wx:if="{{banners.length}}" class="home-swiper" indicator-dots autoplay circular><swiper-item wx:for="{{banners}}" wx:key="id"><view class="banner-slide" data-index="{{index}}" bindtap="openBanner"><image wx:if="{{item.displayImage}}" src="{{item.displayImage}}" mode="aspectFill" /><view class="banner-copy"><view class="eyebrow">A GOOD COFFEE DAY</view><view class="banner-title">{{item.title}}</view><view class="description">每一杯，都值得期待。</view></view></view></swiper-item></swiper>
+  <view wx:else class="hero"><view class="eyebrow">A LITTLE COFFEE, A GOOD DAY</view><view class="title">给日常，添一份醇香。</view><van-button custom-class="primary-button" round bind:click="goToMenu">去逛逛饮品</van-button></view>
+  <view wx:if="{{error}}" class="error-box"><view>{{error}}</view><van-button size="small" bind:click="loadHome">重新加载</van-button></view>
+  <view class="category-shortcuts"><view wx:for="{{categories}}" wx:key="id" data-category="{{item.id}}" bindtap="goToMenu"><view class="category-icon">☕</view><text>{{item.name}}</text></view></view>
+  <view class="section-line"><view class="section-title">门店精选</view><text class="muted" bindtap="goToMenu">查看全部 →</text></view>
+  <view class="drink-grid"><view wx:for="{{recommended}}" wx:key="id" class="drink-card" data-id="{{item.id}}" bindtap="openProduct"><image wx:if="{{item.displayImage}}" src="{{item.displayImage}}" mode="aspectFill" /><view wx:else class="drink-placeholder">☕</view><view class="drink-name">{{item.name}}</view><view class="drink-price">¥{{item.price}}</view></view></view>
+  <view class="section-line"><view class="section-title">新鲜上市</view><text class="muted">尝一点新风味</text></view>
+  <view class="drink-grid"><view wx:for="{{newProducts}}" wx:key="id" class="drink-card" data-id="{{item.id}}" bindtap="openProduct"><image wx:if="{{item.displayImage}}" src="{{item.displayImage}}" mode="aspectFill" /><view wx:else class="drink-placeholder">☕</view><view class="drink-name">{{item.name}}</view><view class="drink-price">¥{{item.price}}</view></view></view>
+  <view wx:if="{{loading}}" class="empty-state">正在准备好风味…</view>
+  <view class="bottom-note">用心做好每一杯</view>
+</view>

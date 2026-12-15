@@ -1,0 +1,8 @@
+{
+  "runtime": "Node VM with wx.request adapter (not WeChat runtime)",
+  "realHttp": {
+    "process": "连接正常",
+    "database": "连接正常"
+  },
+  "networkFailure": "handled"
+}

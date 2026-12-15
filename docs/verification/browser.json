@@ -1,0 +1,12 @@
+{
+  "tool": "Playwright + installed Edge (headless)",
+  "desktop": {
+    "connectedCards": 2,
+    "overflow": false
+  },
+  "mobile": {
+    "overflow": false
+  },
+  "notFound": true,
+  "pageErrors": []
+}

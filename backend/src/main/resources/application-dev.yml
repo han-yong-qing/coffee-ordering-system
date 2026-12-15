@@ -1,0 +1,4 @@
+# 仅 dev 环境开启固定测试用户入口；prod 即使误设同名开关也不会开放。
+app:
+  wechat:
+    dev-login-enabled: ${WX_DEV_LOGIN_ENABLED:true}
