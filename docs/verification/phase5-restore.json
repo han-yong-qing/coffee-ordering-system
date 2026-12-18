@@ -1,0 +1,9 @@
+{
+  "messages": 1,
+  "status": "backup and restoration verified",
+  "tables": 12,
+  "scope": "coffee_ordering_acceptance → coffee_ordering_acceptance_restore",
+  "orders": 2,
+  "comments": 1,
+  "products": 8
+}

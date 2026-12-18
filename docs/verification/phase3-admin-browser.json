@@ -1,0 +1,7 @@
+{
+  "routeGuard": true,
+  "orderPage": true,
+  "emptyState": "暂无数据",
+  "mobileOverflow": false,
+  "pageErrors": []
+}

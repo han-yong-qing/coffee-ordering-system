@@ -1,0 +1,2 @@
+.feedback-input{width:100%;min-height:180rpx;box-sizing:border-box;padding:20rpx;background:#f8f8f0;border-radius:14rpx;margin-bottom:20rpx}.feedback-heading{margin:42rpx 0 10rpx}.feedback-time{font-size:21rpx;margin-top:14rpx}.reply-box{margin-top:20rpx;padding:20rpx;background:#edf1e5;border-radius:14rpx;color:#405b47;line-height:1.7}.reply-box text{font-size:23rpx}.reply-box view{margin-top:8rpx}
+

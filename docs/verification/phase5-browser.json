@@ -1,0 +1,12 @@
+{
+  "server": "built assets on 8090; prod JAR on 8091",
+  "routeGuard": true,
+  "completedOrderDetail": true,
+  "actualReplyEdit": true,
+  "commentVisibilityToggle": true,
+  "statsAmounts": "27.00",
+  "chartsCanvas": true,
+  "mobileOverflow": false,
+  "logout": true,
+  "pageErrors": []
+}

@@ -1,0 +1,13 @@
+<script setup>
+import { onMounted, ref } from 'vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import client from '../api/client.js'
+const tab = ref('messages'), rows = ref([]), loading = ref(false), page = ref(1), total = ref(0)
+async function load() { loading.value=true; try { const {data}=await client.get(`/admin/${tab.value}`,{params:{page:page.value,size:10}}); rows.value=data.records;total.value=data.total } finally { loading.value=false } }
+async function reply(row) { try { const {value}=await ElMessageBox.prompt('写下门店回复（最多 1000 字）','回复留言',{inputValue:row.replyContent||'',inputPattern:/^(?=[\s\S]*\S)[\s\S]{1,1000}$/,inputErrorMessage:'回复不能为空且不超过 1000 字'}); await client.put(`/admin/messages/${row.id}/reply`,{content:value});ElMessage.success('回复已保存');await load() } catch(e) { if(e!=='cancel'&&e!=='close') console.warn('回复未完成') } }
+async function visibility(row) { await client.put(`/admin/comments/${row.id}/visibility`,{visible:Number(row.status)!==1});await load() }
+function setTab(value) { tab.value=value;page.value=1;load() }
+onMounted(load)
+</script>
+<template><div class="page-content"><div class="page-heading"><div><div class="eyebrow">CUSTOMER VOICE</div><h1>评价与留言</h1><p>查看顾客对已完成订单的评价，并及时回复留言。</p></div><el-button @click="load" :loading="loading">刷新</el-button></div><div class="table-panel"><el-tabs :model-value="tab" @tab-change="setTab"><el-tab-pane label="顾客留言" name="messages"/><el-tab-pane label="订单评价" name="comments"/></el-tabs><el-table :data="rows" v-loading="loading" stripe><el-table-column prop="nickname" label="顾客" width="130"/><el-table-column v-if="tab==='comments'" prop="orderNo" label="订单号" min-width="190"/><el-table-column v-if="tab==='comments'" label="评分" width="130"><template #default="s"><el-rate :model-value="Number(s.row.score)" disabled/></template></el-table-column><el-table-column prop="content" label="内容" min-width="240" show-overflow-tooltip/><el-table-column v-if="tab==='messages'" prop="replyContent" label="门店回复" min-width="220" show-overflow-tooltip/><el-table-column prop="createdAt" label="提交时间" min-width="170"/><el-table-column v-if="tab==='comments'" label="展示" width="110"><template #default="s"><el-button link @click="visibility(s.row)">{{Number(s.row.status)===1?'已展示 · 隐藏':'已隐藏 · 展示'}}</el-button></template></el-table-column><el-table-column v-if="tab==='messages'" label="操作" width="100"><template #default="s"><el-button link type="primary" @click="reply(s.row)">{{s.row.replyContent?'修改回复':'回复'}}</el-button></template></el-table-column><template #empty><el-empty description="暂无记录"/></template></el-table><el-pagination v-model:current-page="page" :page-size="10" :total="total" layout="prev, pager, next, total" @current-change="load"/></div></div></template>
+

@@ -1,0 +1,20 @@
+[Unit]
+Description=Coffee Ordering Backend
+After=network.target
+
+[Service]
+Type=simple
+User=coffee
+Group=coffee
+WorkingDirectory=/opt/coffee-ordering
+EnvironmentFile=/etc/coffee-ordering/coffee.env
+ExecStart=/usr/bin/java -Dfile.encoding=UTF-8 -jar /opt/coffee-ordering/coffee-ordering.jar --spring.profiles.active=prod
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

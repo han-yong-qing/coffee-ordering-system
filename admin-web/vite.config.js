@@ -17,6 +17,7 @@ export default defineConfig(({ mode }) => {
           manualChunks(id) {
             if (id.includes('node_modules')) {
               if (id.includes('element-plus') || id.includes('@element-plus')) return 'element-plus'
+              if (id.includes('echarts') || id.includes('zrender')) return 'charts'
               return 'vendor'
             }
           },

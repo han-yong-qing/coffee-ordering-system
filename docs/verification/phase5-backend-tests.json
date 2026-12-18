@@ -1,0 +1,49 @@
+{
+  "suites": [
+    {
+      "tests": 5,
+      "skipped": 0,
+      "suite": "com.coffee.ordering.AiChatServiceTest",
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "tests": 11,
+      "skipped": 0,
+      "suite": "com.coffee.ordering.CatalogDatabaseIntegrationTest",
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "tests": 7,
+      "skipped": 0,
+      "suite": "com.coffee.ordering.CommerceDatabaseIntegrationTest",
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "tests": 4,
+      "skipped": 0,
+      "suite": "com.coffee.ordering.FeedbackDatabaseIntegrationTest",
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "tests": 5,
+      "skipped": 0,
+      "suite": "com.coffee.ordering.HealthIntegrationTest",
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "tests": 3,
+      "skipped": 0,
+      "suite": "com.coffee.ordering.JwtSecurityTest",
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "database": "isolated coffee_ordering_acceptance",
+  "package": "built successfully after tests; previous running JAR was stopped to release file lock",
+  "java": "21.0.9"
+}

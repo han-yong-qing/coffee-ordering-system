@@ -6,4 +6,14 @@ spring:
 # 第二阶段 prod 必须配置至少 32 字节随机 JWT_SECRET（推荐服务器环境变量）。
 # dev 未配置时生成进程级随机密钥，重启后旧登录失效。
 # 微信真实登录需 WX_APP_ID/WX_APP_SECRET；固定测试登录只在 dev 环境开放。
-# AI 第四阶段接入，当前保持默认关闭。
+# AI 采用 OpenAI 兼容协议，base-url 填平台提供的 API 前缀（例如 /v1），不要填完整 /chat/completions。
+# 完整说明见 docs/AI配置说明.md；默认关闭，不影响点餐。
+app:
+  ai:
+    enabled: false
+    base-url: ""
+    api-key: ""
+    model: ""
+    timeout-seconds: 20
+    connect-timeout-seconds: 5
+    max-output-tokens: 500

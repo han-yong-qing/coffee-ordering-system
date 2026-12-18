@@ -1,0 +1,7 @@
+{
+  "productCount": 8,
+  "administratorCount": 1,
+  "userCount": 0,
+  "hash": "known test fixture injected for schema validation only, not production credential",
+  "scope": "fresh isolated production seed check"
+}

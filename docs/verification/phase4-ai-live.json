@@ -1,0 +1,7 @@
+{
+  "model": "glm-4-flash-250414",
+  "answer": "拿铁由浓缩咖啡、较多蒸汽牛奶和薄奶泡组成，口感较柔和。澳白同样使用浓缩咖啡和牛奶，但奶泡更薄，咖啡风味更突出。澳白整体更顺滑，奶味不如拿铁明显。",
+  "status": "success",
+  "requestId": "db5cba5e-3b2d-4b16-b2ca-f56bcf756630",
+  "provider": "智谱 BigModel"
+}

@@ -10,6 +10,9 @@ const router = createRouter({
     { path: '/categories', component: () => import('../views/CategoriesView.vue') },
     { path: '/products', component: () => import('../views/ProductsView.vue') },
     { path: '/banners', component: () => import('../views/BannersView.vue') },
+    { path: '/orders', component: () => import('../views/OrdersView.vue') },
+    { path: '/feedback', component: () => import('../views/FeedbackView.vue') },
+    { path: '/statistics', component: () => import('../views/StatisticsView.vue') },
     { path: '/:pathMatch(.*)*', component: () => import('../views/NotFoundView.vue') },
   ],
 })

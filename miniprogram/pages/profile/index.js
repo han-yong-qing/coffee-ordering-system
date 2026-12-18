@@ -28,4 +28,6 @@ Page({
     } catch (e) { this.setData({ error: e.message || '登录暂不可用，请重试' }) } finally { this.setData({ loading: false }) }
   },
   logout() { getApp().globalData.token = ''; getApp().globalData.user = null; wx.removeStorageSync('coffee_token'); this.setData({ user: null }) },
+  openAssistant(){wx.navigateTo({url:'/pages/assistant/index'})},
+  openFeedback(){wx.navigateTo({url:'/pages/feedback/index'})},
 })

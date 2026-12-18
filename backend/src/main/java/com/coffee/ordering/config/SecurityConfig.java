@@ -40,7 +40,7 @@ public class SecurityConfig {
                 .addFilterBefore(jwt, UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.GET, "/api/health", "/api/health/ready").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/categories", "/api/products", "/api/products/*", "/api/banners", "/api/auth/options", "/assets/**", "/media/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/categories", "/api/products", "/api/products/*", "/api/products/*/comments", "/api/banners", "/api/auth/options", "/assets/**", "/media/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/wx-login", "/api/auth/dev-login", "/api/admin/auth/login").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated())

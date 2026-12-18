@@ -4,17 +4,18 @@ import { useHealthStore } from '../stores/health.js'
 import { ref } from 'vue'
 import client from '../api/client.js'
 const health = useHealthStore()
-const counts = ref({ products: '—', categories: '—', banners: '—' })
+const counts = ref({ products: '—', categories: '—', banners: '—', orders: '—' })
 const label = (state) => ({ up: '连接正常', down: '暂不可用', unknown: '尚未检查' })[state]
 onMounted(() => health.check())
 onMounted(async () => {
-  const [products, categories, banners] = await Promise.allSettled([
-    client.get('/admin/products', { params: { size: 1 } }), client.get('/admin/categories'), client.get('/admin/banners'),
+  const [products, categories, banners, orders] = await Promise.allSettled([
+    client.get('/admin/products', { params: { size: 1 } }), client.get('/admin/categories'), client.get('/admin/banners'), client.get('/admin/orders', { params: { size: 1 } }),
   ])
   counts.value = {
     products: products.status === 'fulfilled' ? products.value.data.total : '—',
     categories: categories.status === 'fulfilled' ? categories.value.data.length : '—',
     banners: banners.status === 'fulfilled' ? banners.value.data.length : '—',
+    orders: orders.status === 'fulfilled' ? orders.value.data.total : '—',
   }
 })
 </script>
@@ -29,6 +30,6 @@ onMounted(async () => {
       <article class="status-card"><div class="status-top"><span class="service-icon">▤</span><span :class="['status-badge', health.database]">{{ label(health.database) }}</span></div><h3>业务数据库</h3><p>验证实际数据库连接是否就绪</p><code>GET /api/health/ready</code></article>
     </section>
     <el-alert v-if="health.error" :title="health.error" type="warning" :closable="false" show-icon class="connection-alert" />
-    <section class="next-section"><div><div class="eyebrow">STORE CATALOG</div><h2>门店商品，一目了然</h2><p>商品配置已连接真实数据。订单和配送将在下一阶段接入。</p></div><ol><li><span>01</span><div><strong>{{ counts.products }} 款商品</strong><p><RouterLink to="/products">管理商品与规格 →</RouterLink></p></div></li><li><span>02</span><div><strong>{{ counts.categories }} 个分类</strong><p><RouterLink to="/categories">整理门店饮品分类 →</RouterLink></p></div></li><li><span>03</span><div><strong>{{ counts.banners }} 张轮播</strong><p><RouterLink to="/banners">更新首页展示 →</RouterLink></p></div></li></ol></section>
+    <section class="next-section"><div><div class="eyebrow">STORE OPERATIONS</div><h2>门店经营，一目了然</h2><p>商品、分类、展示位与订单都已连接真实数据。</p></div><ol><li><span>01</span><div><strong>{{ counts.orders }} 笔订单</strong><p><RouterLink to="/orders">查看订单与配送 →</RouterLink></p></div></li><li><span>02</span><div><strong>{{ counts.products }} 款商品</strong><p><RouterLink to="/products">管理商品与规格 →</RouterLink></p></div></li><li><span>03</span><div><strong>{{ counts.categories }} 个分类 · {{ counts.banners }} 张轮播</strong><p><RouterLink to="/categories">整理分类</RouterLink> · <RouterLink to="/banners">更新首页展示 →</RouterLink></p></div></li></ol></section>
   </div>
 </template>

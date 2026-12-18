@@ -1,0 +1,10 @@
+{
+  "runtime": "Node VM + wx.request HTTP adapter; not WeChat runtime",
+  "messageSubmit": true,
+  "adminReply": true,
+  "replyVisibleToOwner": true,
+  "liveModelAnswer": true,
+  "model": "glm-4-flash-250414",
+  "networkFailureRetainsQuestion": true,
+  "loadingReset": true
+}

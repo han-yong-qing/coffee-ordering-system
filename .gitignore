@@ -18,3 +18,25 @@
 uploads/
 logs/
 coverage/
+releases/
+backups/
+
+# 各端本机环境覆盖；保留可提交的配置示例。
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+miniprogram/config/env.local.js
+
+# 编译缓存、打包文件与私有证书。
+*.class
+*.jar
+*.war
+*.zip
+*.7z
+*.tsbuildinfo
+*.pem
+*.key
+*.p12
+*.pfx
+Thumbs.db

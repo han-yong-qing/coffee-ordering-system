@@ -1,0 +1,14 @@
+{
+  "runtime": "Node VM + wx.request fetch adapter (not WeChat runtime)",
+  "devLogin": true,
+  "addressCrud": true,
+  "defaultAddress": true,
+  "addToCart": true,
+  "quantityUpdate": true,
+  "cartTotal": "48.00",
+  "serverQuote": "51.00",
+  "deliveryFee": "3.00",
+  "checkoutPreview": true,
+  "temporaryRecordsRemoved": true,
+  "orderSubmission": "covered by transactional backend integration tests"
+}

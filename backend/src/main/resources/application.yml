@@ -58,6 +58,8 @@ app:
     api-key: ${AI_API_KEY:}
     model: ${AI_MODEL:}
     timeout-seconds: 20
+    connect-timeout-seconds: 5
+    max-output-tokens: ${AI_MAX_OUTPUT_TOKENS:500}
   upload-dir: ${UPLOAD_DIR:./uploads}
   delivery-fee: 3.00
 logging:

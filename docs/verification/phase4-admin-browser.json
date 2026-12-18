@@ -1,0 +1,9 @@
+{
+  "routeGuard": true,
+  "feedbackTabs": true,
+  "statistics": true,
+  "chartsCanvas": true,
+  "emptyDatabaseAmounts": "0.00",
+  "mobileOverflow": false,
+  "pageErrors": []
+}
